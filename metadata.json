@@ -1,0 +1,8 @@
+{
+  "name": "الحقيقة — صانع الخبر",
+  "description": "اختصر نص الخبر وصمّم بطاقة إخبارية جاهزة للنشر بهوية الحقيقة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
