@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,21 +23,28 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
           node-version: 24
 
-
       - name: Install dependencies
         run: npm install
 
-      - name: Build
+      - name: Build project
         run: npm run build
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
-      - name: Upload Pages artifact
+      - name: Check generated images
+        run: |
+          echo "Checking dist/brand..."
+          ls -la dist/brand
+          test -f dist/brand/alhakea-logo.png
+          test -f dist/brand/footer-strip.png
+          echo "Images found successfully."
+
+      - name: Upload build
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
@@ -53,4 +61,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
